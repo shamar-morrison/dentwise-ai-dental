@@ -13,7 +13,8 @@ DentWise AI is a modern, AI-powered dental practice management application desig
 
 ## Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router), built with [vinext](https://github.com/cloudflare/vinext)
+- **Hosting**: [Cloudflare Workers](https://developers.cloudflare.com/workers/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Database**: [Neon](https://neon.com/) (via [Prisma ORM](https://www.prisma.io/))
@@ -70,6 +71,10 @@ Follow these steps to set up the project locally.
 
     # Resend Email
     RESEND_API_KEY="re_..."
+
+    # App
+    NEXT_PUBLIC_SITE_URL="http://localhost:3001"
+    ADMIN_EMAIL="you@example.com"
     ```
 
 4.  **Setup the database:**
@@ -85,15 +90,38 @@ Follow these steps to set up the project locally.
 
     ```bash
     npm run dev
-    # or
-    yarn dev
-    # or
-    pnpm dev
-    # or
-    bun dev
     ```
 
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    Open [http://localhost:3001](http://localhost:3001) with your browser to see the result. The dev server runs the app in workerd, the same runtime as production.
+
+## Deploying to Cloudflare Workers
+
+The app runs on Cloudflare Workers via [vinext](https://github.com/cloudflare/vinext). Worker settings live in `cloudflare.config.ts`.
+
+1.  **Sign in** (once per machine):
+
+    ```bash
+    npx cf auth login
+    ```
+
+2.  **First deploy only, upload the server secrets.** Put `DATABASE_URL`, `CLERK_SECRET_KEY`, `RESEND_API_KEY` and `ADMIN_EMAIL` in a dotenv file outside the repo, then:
+
+    ```bash
+    npm run build
+    npx cf deploy --prebuilt --secrets-file /path/to/worker-secrets.env
+    ```
+
+    Secrets persist across deploys. To change one later, run the same command with the new value.
+
+3.  **Every deploy after that:**
+
+    ```bash
+    npm run deploy
+    ```
+
+`NEXT_PUBLIC_*` variables are baked in at build time from `.env`, so rebuild and redeploy after changing them.
+
+To preview the production build locally: `npm run build && npm start`.
 
 ## Learn More
 
