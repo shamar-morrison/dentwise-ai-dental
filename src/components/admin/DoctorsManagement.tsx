@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Badge } from "../ui/badge";
 import AddDoctorDialog from "./AddDoctorDialog";
 import EditDoctorDialog from "./EditDoctorDialog";
-import { Doctor } from "@prisma/client";
+import { Doctor } from "@/generated/prisma/browser";
 
 function DoctorsManagement() {
   const { data: doctors = [] } = useGetDoctors();

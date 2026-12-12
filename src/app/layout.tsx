@@ -2,7 +2,7 @@ import TanStackProvider from "@/components/providers/TanStackProvider";
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import NextTopLoader from "nextjs-toploader";
+import TopLoader from "@/components/TopLoader";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -80,7 +80,7 @@ export default async function RootLayout({
           <body
             className={`${geistSans.variable} ${geistMono.variable} antialiased dark`}
           >
-            <NextTopLoader
+            <TopLoader
               color="#e78a53"
               initialPosition={0.08}
               crawlSpeed={200}

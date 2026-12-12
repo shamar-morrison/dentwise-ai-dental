@@ -46,3 +46,6 @@ next-env.d.ts
 /dist/
 .vinext/
 .cloudflare/
+
+# prisma client (generated at build time)
+/src/generated/

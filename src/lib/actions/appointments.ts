@@ -2,7 +2,7 @@
 
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "../prisma";
-import { AppointmentStatus } from "@prisma/client";
+import { AppointmentStatus } from "@/generated/prisma/enums";
 
 function transformAppointment(appointment: any) {
   return {
@@ -135,7 +135,9 @@ export async function bookAppointment(input: BookAppointmentInput) {
     const user = await prisma.user.findUnique({ where: { clerkId: userId } });
     if (!user) throw new Error("User not found. Please ensure your account is properly set up.");
 
-    const appointment = await prisma.appointment.create({
+    // Create first, then read it back with relations: create + include needs a
+    // transaction, which the Neon HTTP driver used on Workers does not support.
+    const { id } = await prisma.appointment.create({
       data: {
         userId: user.id,
         doctorId: input.doctorId,
@@ -144,6 +146,11 @@ export async function bookAppointment(input: BookAppointmentInput) {
         reason: input.reason || "General consultation",
         status: "CONFIRMED",
       },
+      select: { id: true },
+    });
+
+    const appointment = await prisma.appointment.findUniqueOrThrow({
+      where: { id },
       include: {
         user: {
           select: {
