@@ -4,8 +4,13 @@ import WelcomeSection from "@/components/dashboard/WelcomeSection";
 import Navbar from "@/components/Navbar";
 
 import { currentUser } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 
 async function DashboardPage() {
+  const user = await currentUser();
+
+  if (!user) redirect("/");
+
   return (
     <>
       <Navbar />
