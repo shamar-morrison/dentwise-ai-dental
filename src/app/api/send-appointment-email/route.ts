@@ -1,4 +1,4 @@
-import AppointmentConfirmationEmail from "@/components/emails/AppointmentConfirmationEmail";
+import { appointmentConfirmationEmailHtml } from "@/components/emails/appointmentConfirmationEmail";
 import resend from "@/lib/resend";
 import { NextResponse } from "next/server";
 
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       from: "DentWise <onboarding@resend.dev>",
       to: "shamar.webdev@gmail.com",
       subject: "Appointment Confirmation - DentWise",
-      react: AppointmentConfirmationEmail({
+      html: appointmentConfirmationEmailHtml({
         doctorName,
         appointmentDate,
         appointmentTime,

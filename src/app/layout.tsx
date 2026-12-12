@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dentwise-ai-dental.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dentwise-ai-dental.shamar-webdev.workers.dev";
 
 export const metadata: Metadata = {
   title: "DentWise - AI Powered Dental Assistant",
